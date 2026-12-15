@@ -74,7 +74,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 - Anzug- und Cap-Bilder aus Olegs Vorlagen zugeschnitten; Sneaker-Produktfotos neu generiert (Olegs Grafik enthielt Amazon-Badges/Text, fürs Shop-Design ungeeignet). Olegs Infografiken liegen als Galeriebilder im Produkt.
 
 ## Nachtrag 14.12.2026 — Olegs 6 Punkte + 17 neue Bilder (6 Mails)
-- **Mantel „Cappotto":** Logo vorn und hinten weg; stattdessen nur die vier **ausgefüllten Quadrate** (vorn Brust, hinten unterm Kragen). ✅ Bilder neu generiert.
+- **Mantel „Cappotto":** bleibt wie davor mit Wortmarke vorn und hinten — nur die vier Quadrate darunter jetzt **gold** gestickt, wie beim Sartoria (Korrektur Oleg 15.12., vorher kurz ohne Logo umgesetzt).
 - **Header-Logo:** „La Doccia" **bleibt dauerhaft stehen**, nur die Quadrate wechseln weich die Farben (alle 8 s durch die 5 Paletten). ✅ Ein-/Ausblenden des Schriftzugs entfernt.
 - **Herren-Hero:** Mann in der Sonne ersetzt durch **Mann im Regen** (Olegs Bild „Lächeln im warmen Regen") — als Foto + 5-s-Video. Slide-Text: „Er liebt den Regen." ✅
 - **Romantische Musik:** 90-s-Instrumental (Klavier/Streicher) hinterlegt; dezenter Musik-Button unten links, an/aus, Einstellung wird gemerkt. Startet nie von allein (Browser-Autoplay-Regeln). ✅
