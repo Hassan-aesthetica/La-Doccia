@@ -940,9 +940,12 @@ nav.main .salelink:hover{border-color:#E0231C}
 @media(prefers-reduced-motion:reduce){.shero .slide img,.nwhero img,.catgrid .gtile img{animation:none}}
 /* Neues Logo 11/2026: Quadrate stehen fest in Gelb/Orange/Grün/Blau;
    die flexible Farbe kommt über die Logo-Varianten (SQPAL) pro Zyklus. */
-/* Oleg 14.12.: Das „La Doccia“ bleibt stehen — kein Ein-/Ausblenden mehr.
-   Nur die Quadrate wechseln weich durch die Logo-Varianten. */
-#headLogo .brandsq,#footLogo .brandsq{transition:fill 1.6s ease}
+/* Oleg 14.12./15.12.: Das „La Doccia“ bleibt dauerhaft stehen;
+   nur die Quadrate faden langsam aus und ein (gleiches Tempo wie früher, 14 s)
+   und wechseln am dunklen Punkt die Palette. */
+@keyframes logodawn{0%{opacity:0}36%{opacity:1}58%{opacity:1}94%{opacity:0}100%{opacity:0}}
+#headLogo .brandsq,#footLogo .brandsq{animation:logodawn 14s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#headLogo .brandsq,#footLogo .brandsq{animation:none}}
 /* Header transparent über dem Hero (Desktop UND Handy — Oleg 06.11.), Logo wechselt auf Weiß */
 #headLogo path{transition:fill .6s ease}
 .hnav a,.htel,.icon,.prodbtn{transition:color .5s ease,border-color .5s ease,background .5s ease,stroke .5s ease}
@@ -3230,7 +3233,12 @@ function cycleSquares(){
     r.setAttribute('fill',SQPAL[sqPalIdx][k]);
   });
 }
-setInterval(cycleSquares,8000);
+/* Palettenwechsel am dunklen Punkt des Quadrat-Fades (eine Iteration = 14 s) */
+(function(){
+  const sq=document.querySelector('#headLogo .brandsq')||document.querySelector('#footLogo .brandsq');
+  if(!sq || matchMedia('(prefers-reduced-motion: reduce)').matches){ setInterval(cycleSquares,14000); return; }
+  sq.addEventListener('animationiteration',cycleSquares);
+})();
 
 /* Header-Zustand beim Scrollen */
 const hdr=document.querySelector('header');
