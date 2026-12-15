@@ -72,3 +72,12 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 - Neues Logo von Oleg übernommen: Wortmarke fest weiß/schwarz, vier voll gefüllte Quadrate mit runden Ecken in Gelb/Orange/Grün/Blau (#FED104/#FE6104/#00C174/#0060FC). Die einfarbigen Varianten (alle Quadrate Gelb/Rot/Grün/Blau) laufen als Wechsel pro Einblend-Zyklus.
 - Neue Damen-Linie „Fiore" (Blumen-Monogramm) im Shop: Trainingsanzug 299 €, Sneaker 249 €, Cap 59 € — je in Dunkelgrün, Bordeaux, Navy, Schwarz.
 - Anzug- und Cap-Bilder aus Olegs Vorlagen zugeschnitten; Sneaker-Produktfotos neu generiert (Olegs Grafik enthielt Amazon-Badges/Text, fürs Shop-Design ungeeignet). Olegs Infografiken liegen als Galeriebilder im Produkt.
+
+## Nachtrag 14.12.2026 — Olegs 6 Punkte + 17 neue Bilder (6 Mails)
+- **Mantel „Cappotto":** Logo vorn und hinten weg; stattdessen nur die vier **ausgefüllten Quadrate** (vorn Brust, hinten unterm Kragen). ✅ Bilder neu generiert.
+- **Header-Logo:** „La Doccia" **bleibt dauerhaft stehen**, nur die Quadrate wechseln weich die Farben (alle 8 s durch die 5 Paletten). ✅ Ein-/Ausblenden des Schriftzugs entfernt.
+- **Herren-Hero:** Mann in der Sonne ersetzt durch **Mann im Regen** (Olegs Bild „Lächeln im warmen Regen") — als Foto + 5-s-Video. Slide-Text: „Er liebt den Regen." ✅
+- **Romantische Musik:** 90-s-Instrumental (Klavier/Streicher) hinterlegt; dezenter Musik-Button unten links, an/aus, Einstellung wird gemerkt. Startet nie von allein (Browser-Autoplay-Regeln). ✅
+- **Blazer „Sartoria":** LA DOCCIA-Label bleibt, die vier Quadrate darauf jetzt **gold** (Front + Detailbild). ✅
+- **Mantel „Milano":** Quadrate **Ton in Ton** zur Mantelfarbe (Sand/Salbei/Navy), Wortmarke bleibt. ✅
+- **7 neue Produkte aus Olegs Mails:** Damen-Steppjacke „Lucida" 289 € (4 Farben), Damen-Sneaker „Vernice" 229 € (4 Farben), Herren-T-Shirt „Oro" 79 € (4 Farben, goldene Akzente), Jungs-Regenmantel „Pioggia Ragazzi" 139 € (4 Farben), Mädchen-Regenmantel „Pioggia Bambina" 139 € (3 Farben), Kinder-Sneaker „Goccia Kids" 99 € (4 Farben), Handtasche „Borsetta" 119 € (3 Farben).

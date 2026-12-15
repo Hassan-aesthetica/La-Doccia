@@ -940,14 +940,9 @@ nav.main .salelink:hover{border-color:#E0231C}
 @media(prefers-reduced-motion:reduce){.shero .slide img,.nwhero img,.catgrid .gtile img{animation:none}}
 /* Neues Logo 11/2026: Quadrate stehen fest in Gelb/Orange/Grün/Blau;
    die flexible Farbe kommt über die Logo-Varianten (SQPAL) pro Zyklus. */
-/* Oleg 12.11.: Logo im Rahmen, erscheint langsam wie Tageslicht, verschwindet kurz
-   und kommt in der nächsten Markenfarbe wieder; Quadrate in Vollfarben. */
-/* Oleg 18.11.: wie Sonnenaufgang und Sonnenuntergang — das GANZE Logo blendet
-   sehr langsam ein und genauso langsam wieder aus; im Dunkeln wechselt die Farbe.
-   Die Quadrate erscheinen nicht mehr einzeln nacheinander. */
-@keyframes logodawn{0%{opacity:0}36%{opacity:1}58%{opacity:1}94%{opacity:0}100%{opacity:0}}
-#headLogo,#footLogo{animation:logodawn 14s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){#headLogo,#footLogo{animation:none}}
+/* Oleg 14.12.: Das „La Doccia“ bleibt stehen — kein Ein-/Ausblenden mehr.
+   Nur die Quadrate wechseln weich durch die Logo-Varianten. */
+#headLogo .brandsq,#footLogo .brandsq{transition:fill 1.6s ease}
 /* Header transparent über dem Hero (Desktop UND Handy — Oleg 06.11.), Logo wechselt auf Weiß */
 #headLogo path{transition:fill .6s ease}
 .hnav a,.htel,.icon,.prodbtn{transition:color .5s ease,border-color .5s ease,background .5s ease,stroke .5s ease}
@@ -1236,6 +1231,20 @@ header.clear~.mobcats a,header.clear~.mobcats .salelink{color:#fff}
   border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;cursor:pointer;
   box-shadow:0 8px 26px -10px rgba(20,20,24,.35);opacity:0;pointer-events:none;transition:opacity .3s}
 #toTop.on{opacity:1;pointer-events:auto}
+/* Oleg 14.12.: Romantische Musik — dezenter Klang-Schalter unten links */
+#bgmBtn{position:fixed;left:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 8px 26px -10px rgba(20,20,24,.35);display:flex;align-items:center;justify-content:center;
+  transition:transform .25s ease,border-color .3s}
+#bgmBtn:hover{transform:scale(1.08)}
+#bgmBtn svg{width:20px;height:20px}
+#bgmBtn .bgm-off{display:block}#bgmBtn .bgm-on{display:none}
+#bgmBtn.playing{border-color:var(--gold)}
+#bgmBtn.playing .bgm-off{display:none}#bgmBtn.playing .bgm-on{display:block}
+#bgmBtn.playing::after{content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:1px solid var(--gold);opacity:.55;animation:bgmpulse 2.6s ease-out infinite}
+@keyframes bgmpulse{0%{transform:scale(.82);opacity:.55}70%{transform:scale(1.12);opacity:0}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#bgmBtn.playing::after{animation:none;opacity:0}}
 @media(max-width:760px){
   /* Hassan 14.11.: auch die Unterkategorien brechen um statt rechts abgeschnitten zu scrollen */
   .subbar{flex-wrap:wrap;justify-content:center;gap:4px 16px}
@@ -2153,7 +2162,7 @@ const P=[
  {id:'p67',cat:'mode',sc:'schuhe',n:'Sandale „Estate“, wasserfest',p:79,img:'assets/p/67_a.jpg',img2:'assets/p/67_b.jpg',gal:["assets/p/67_b.jpg", "assets/p/67_c.jpg"],r:4.6,rv:9,badge:'Neu',sizes:["36/37","38/39","40/41","42/43"],mat:'EVA & Softriemen, wasserfest',rel:["p48","p66","p109"],d:'Sportliche Sandale in Orange mit weicher Dämpfung — für Pool, Strand und Sommerregen.',x:'Komplett wasserfest, schnelltrocknende Riemen, waschbar bei 30 °C.'},
  {id:'p68',cat:'mode',sc:'regen',n:'Anorak „Tempesta“',p:199,img:'assets/p/68_a.jpg',img2:'assets/p/68_b.jpg',gal:["assets/p/68_b.jpg", "assets/p/68_a_v2.jpg"],r:4.8,rv:13,badge:'Neu',mat:'100 % Polyester, PFC-frei imprägniert',sizes:["S","M","L","XL"],rel:["p62","p68","p63"],d:'Kastiger Colorblock-Anorak in Türkis und Gelb mit Half-Zip und Kängurutasche — das Wasser perlt einfach ab.',x:'Wassersäule 10.000 mm, getapte Nähte, elastischer Saum. Bei 30 °C waschen, Imprägnierung im Trockner reaktivieren.'},
  {id:'p69',cat:'mode',sc:'regen',n:'Parka „Riparo“',p:299,img:'assets/p/69_a.jpg',img2:'assets/p/69_b.jpg',gal:["assets/p/69_b.jpg", "assets/p/69_c.jpg"],r:4.9,rv:8,badge:'Neu',mat:'100 % Polyester, PFC-frei imprägniert',sizes:["S","M","L","XL"],rel:["p62","p68","p65"],d:'Langer wasserdichter Parka in Violett — bedeckt bis über den Oberschenkel, mit großen Pattentaschen.',x:'Wassersäule 10.000 mm, verschweißte Nähte, verstellbare Kapuze. Bei 30 °C waschen.'},
- {id:'p71',cat:'mode',sc:'jacken',who:'damen',n:'Mantel „Milano“',p:349,img:'assets/p/71_oleg_a.jpg',img2:'assets/p/71_oleg_salbei.jpg',gal:["assets/p/71_oleg_salbei.jpg","assets/p/71_oleg_navy.jpg"],colors:[22,23,24],cimg:{Sand:'assets/p/71_oleg_a.jpg',Salbei:'assets/p/71_oleg_salbei.jpg',Navy:'assets/p/71_oleg_navy.jpg'},r:5.0,rv:6,badge:'Neu',mat:'Wasserabweisendes Baumwoll-Gabardine',sizes:["XS","S","M","L"],rel:["p154","p144","p156"],d:'Der taillierte Gürtelmantel nach Olegs Entwurf in Sand Beige: klassischer Kragen, verdeckte Knopfleiste, figurbetonter Bindegürtel — die Wortmarke dezent auf der Brust.',x:'Wasserabweisend, winddicht, federleicht. In drei Farben: Sand Beige, Salbei Grün und Navy Blau.'},
+ {id:'p71',cat:'mode',sc:'jacken',who:'damen',n:'Mantel „Milano“',p:349,img:'assets/p/71_oleg_a.jpg',img2:'assets/p/71_oleg_salbei.jpg',gal:["assets/p/71_oleg_salbei.jpg","assets/p/71_oleg_navy.jpg"],colors:[22,23,24],cimg:{Sand:'assets/p/71_oleg_a.jpg',Salbei:'assets/p/71_oleg_salbei.jpg',Navy:'assets/p/71_oleg_navy.jpg'},r:5.0,rv:6,badge:'Neu',mat:'Wasserabweisendes Baumwoll-Gabardine',sizes:["XS","S","M","L"],rel:["p154","p144","p156"],d:'Der taillierte Gürtelmantel nach Olegs Entwurf in Sand Beige: klassischer Kragen, verdeckte Knopfleiste, figurbetonter Bindegürtel — die Wortmarke dezent auf der Brust, die vier Quadrate Ton in Ton zur Mantelfarbe.',x:'Wasserabweisend, winddicht, federleicht. In drei Farben: Sand Beige, Salbei Grün und Navy Blau.'},
  {id:'p72',cat:'schmuck',sc:'ohrringe',n:'Ohrstecker „Quattro“',p:29,img:'assets/p/72_a.jpg',img2:'assets/p/72_b.jpg',gal:['assets/p/72_b.jpg'],r:4.9,rv:21,badge:'Neu',rel:["p73","p74","p61"],d:'Ohrstecker in gebürstetem Gold — je ein offenes Quadrat mit Emaille in Türkis und Violett.',x:'Wasserfest und nickelfrei — bleibt beim Duschen und Schwimmen einfach an. 925er-Silberstift, vergoldet.'},
  {id:'p73',cat:'schmuck',sc:'ohrringe',n:'Creolen „Cerchio“',p:39,img:'assets/p/73_a.jpg',r:4.8,rv:15,badge:'Neu',rel:["p72","p75","p76"],d:'Goldene Creolen mit kleinen Quadrat-Charms in Gelb und Orange — dezent bunt.',x:'Wasserfest und nickelfrei, Steckverschluss. Charms abnehmbar und mit p81 kombinierbar.'},
  {id:'p74',cat:'schmuck',sc:'ketten',n:'Kette „Pendente“',p:49,img:'assets/p/74_kette_a.jpg',img2:'assets/p/74_b.jpg',gal:['assets/p/74_b.jpg'],r:4.9,rv:19,badge:'Neu',rel:["p75","p72","p61"],d:'Feine Goldkette mit einem offenen Quadrat-Anhänger in Türkis-Emaille — das Markenzeichen zum Tragen.',x:'Wasserfest und nickelfrei — bleibt beim Duschen an. Länge 45 cm, mit 5-cm-Verlängerung.'},
@@ -2224,11 +2233,18 @@ const P=[
 {id:'p198',cat:'mode',sc:'schuhe',who:'damen',n:'Sneaker „Morbido“, Latex & Leder',p:239,img:'assets/p/198_rose.jpg',img2:'assets/p/198_kampagne.jpg',gal:['assets/p/198_kampagne.jpg', 'assets/p/198_beige.jpg', 'assets/p/198_salbei.jpg', 'assets/p/198_navy.jpg'],colors:[34,28,23,24],cimg:{'Rosé':['assets/p/198_rose.jpg','assets/p/198_kampagne.jpg'],'Beige':'assets/p/198_beige.jpg','Salbei':'assets/p/198_salbei.jpg','Navy':'assets/p/198_navy.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Leder, Latex, Gummisohle',sizes:["36","37","38","39","40","41"],rel:["p197","p195","p193"],d:'Stil trifft Funktion: der Sneaker mit der weichen, geschwungenen Sohle, zweifarbigem Schaft und goldener Fersenkappe — an der Seite die vier Quadrate über der Wortmarke.',x:'Wasserabweisend, leicht und flexibel. Mit feuchtem Tuch pflegen.'},
 {id:'p199',cat:'mode',sc:'sport',who:'herren',n:'Trainingsanzug „Fiore Uomo“',p:299,img:'assets/p/199_gruen.jpg',img2:'assets/p/199_gruen_jacke.jpg',gal:['assets/p/199_gruen_jacke.jpg', 'assets/p/199_gruen_ganz.jpg'],colors:[25,26,24,5],cimg:{'Dunkelgrün':['assets/p/199_gruen.jpg','assets/p/199_gruen_jacke.jpg','assets/p/199_gruen_ganz.jpg'],'Bordeaux':['assets/p/199_bordeaux.jpg','assets/p/199_bordeaux_jacke.jpg','assets/p/199_bordeaux_ganz.jpg'],'Navy':['assets/p/199_navy.jpg','assets/p/199_navy_jacke.jpg','assets/p/199_navy_ganz.jpg'],'Schwarz':['assets/p/199_schwarz.jpg','assets/p/199_schwarz_jacke.jpg','assets/p/199_schwarz_ganz.jpg']},r:5.0,rv:1,badge:'Neu',mat:'Technischer Jersey mit Fiore-Monogramm',sizes:["S","M","L","XL","XXL"],rel:["p200","p196","p146","p190"],d:'Die Fiore-Linie für Herren: Jacke und Hose im Blumen-Monogramm, mit Streifenband an Ärmel und Bein, goldenem Reißverschluss und gestickter Wortmarke mit den vier Quadraten.',x:'Jacke und Hose im Set. Wasserabweisend, wärmend, elastisch und formstabil. Bei 30 °C waschen.'},
 {id:'p200',cat:'mode',sc:'huete',who:'herren',n:'Cap „Fiore Uomo“',p:59,img:'assets/p/200_gruen.jpg',img2:'assets/p/200_bordeaux.jpg',gal:['assets/p/200_bordeaux.jpg', 'assets/p/200_navy.jpg', 'assets/p/200_schwarz.jpg'],colors:[25,26,24,5],cimg:{'Dunkelgrün':'assets/p/200_gruen.jpg','Bordeaux':'assets/p/200_bordeaux.jpg','Navy':'assets/p/200_navy.jpg','Schwarz':'assets/p/200_schwarz.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Baumwoll-Twill mit Monogramm-Druck',sizes:["Einheitsgröße"],rel:["p199","p152","p122"],d:'Die Cap zum Fiore-Anzug: Blumen-Monogramm Ton in Ton, vorn La Doccia in Gold mit den vier Quadraten.',x:'Größenverstellbar, gebogener Schirm. Bei 30 °C von Hand waschen.'},
+{id:'p201',cat:'mode',sc:'jacken',who:'damen',n:'Steppjacke „Lucida“',p:289,img:'assets/p/201_hellblau.jpg',img2:'assets/p/201_uebersicht.jpg',gal:['assets/p/201_uebersicht.jpg', 'assets/p/201_set.jpg'],colors:[30,26,25,21],cimg:{'Hellblau':'assets/p/201_hellblau.jpg','Bordeaux':'assets/p/201_bordeaux.jpg','Dunkelgrün':'assets/p/201_gruen.jpg','Rosa':'assets/p/201_rosa.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Glänzendes Lack-Stepp, wattiert',sizes:["XS","S","M","L","XL"],rel:["p202","p193","p197"],d:'Die glänzende Steppjacke im Quadrat-Stepp mit goldenem Reißverschluss und dem La-Doccia-Badge auf der Brust — tailliert, mit Stehkragen, in vier Lackfarben.',x:'Wasserabweisend und windabweisend, mit Innenfutter. Passend zum Sneaker „Vernice“ — perfekt abgestimmt. Mit feuchtem Tuch pflegen.'},
+{id:'p202',cat:'mode',sc:'schuhe',who:'damen',n:'Sneaker „Vernice“',p:229,img:'assets/p/202_hellblau.jpg',img2:'assets/p/202_uebersicht.jpg',gal:['assets/p/202_uebersicht.jpg'],colors:[30,26,25,21],cimg:{'Hellblau':'assets/p/202_hellblau.jpg','Bordeaux':'assets/p/202_bordeaux.jpg','Dunkelgrün':'assets/p/202_gruen.jpg','Rosa':'assets/p/202_rosa.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Lackleder-Optik, Gummisohle',sizes:["36","37","38","39","40","41"],rel:["p201","p197","p198"],d:'Der Lack-Sneaker in vier Farben: glänzender Schaft mit goldenen Ösen, La Doccia in Gold mit den vier Quadraten an der Seite — Regen perlt sichtbar ab.',x:'Wasserabweisend, rutschfeste Sohle, atmungsaktives Innenfutter. Passend zur Steppjacke „Lucida“. Mit feuchtem Tuch pflegen.'},
+{id:'p203',cat:'mode',sc:'oberteile',who:'herren',n:'T-Shirt „Oro“',p:79,img:'assets/p/203_bordeaux.jpg',img2:'assets/p/203_uebersicht.jpg',gal:['assets/p/203_uebersicht.jpg'],colors:[26,28,25,30],cimg:{'Bordeaux':'assets/p/203_bordeaux.jpg','Beige':'assets/p/203_beige.jpg','Dunkelgrün':'assets/p/203_gruen.jpg','Hellblau':'assets/p/203_hellblau.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Funktions-Jersey, wasserabweisend',sizes:["S","M","L","XL","XXL"],rel:["p153","p199","p155"],d:'Das Funktionsshirt mit goldenem Tipping an Kragen und Ärmeln und der goldenen Wortmarke mit den vier Quadraten auf der Brust — Premium Performance Wear in vier Farben.',x:'Wasserabweisend, leicht, atmungsaktiv und formstabil. Bei 30 °C waschen, auf links bügeln.'},
+{id:'p204',cat:'mode',sc:'regen',who:'kinder',n:'Kinder-Regenmantel „Pioggia Ragazzi“',p:139,img:'assets/p/204_hellblau.jpg',img2:'assets/p/204_uebersicht.jpg',gal:['assets/p/204_uebersicht.jpg'],colors:[30,28,23,24],cimg:{'Hellblau':'assets/p/204_hellblau.jpg','Beige':'assets/p/204_beige.jpg','Salbei':'assets/p/204_salbei.jpg','Navy':'assets/p/204_navy.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Hochwertiges Kunstleder, wasserabweisend',sizes:["98/104","110/116","122/128","134/140"],rel:["p205","p206","p82"],d:'Der elegante Regenmantel für Jungen: weiches Kunstleder mit Hemdkragen, aufgesetzten Taschen und den quadratischen Knöpfen Ton in Ton — LA DOCCIA dezent auf der Brust.',x:'Wasserabweisend, leicht und bequem — perfekt für jeden Anlass. Mit feuchtem Tuch pflegen.'},
+{id:'p205',cat:'mode',sc:'regen',who:'kinder',n:'Kinder-Regenmantel „Pioggia Bambina“',p:139,img:'assets/p/205_rosa.jpg',img2:'assets/p/205_uebersicht.jpg',gal:['assets/p/205_uebersicht.jpg'],colors:[21,30,28],cimg:{'Rosa':'assets/p/205_rosa.jpg','Hellblau':'assets/p/205_hellblau.jpg','Beige':'assets/p/205_beige.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Glänzendes Kunstleder, wasserabweisend',sizes:["98/104","110/116","122/128","134/140"],rel:["p204","p207","p206"],d:'Der glänzende Regenmantel für Mädchen: Lack-Optik mit aufgesetzten Taschen und den vier bunten Quadrat-Knöpfen in Rot, Blau, Grün und Gelb — LA DOCCIA auf der Brust.',x:'Wasserabweisend, leicht und bequem — Regen perlt sichtbar ab. Mit feuchtem Tuch pflegen.'},
+{id:'p206',cat:'mode',sc:'schuhe',who:'kinder',n:'Kinder-Sneaker „Goccia Kids“',p:99,img:'assets/p/206_hellblau.jpg',img2:'assets/p/206_wasser.jpg',gal:['assets/p/206_wasser.jpg', 'assets/p/206_detail.jpg'],colors:[30,28,23,24],cimg:{'Hellblau':'assets/p/206_hellblau.jpg','Beige':'assets/p/206_beige.jpg','Salbei':'assets/p/206_salbei.jpg','Navy':'assets/p/206_navy.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Hochwertiges Kunstleder, Gummisohle',sizes:["28","29","30","31","32","33","34","35"],rel:["p204","p205","p85"],d:'Der glänzende Kindersneaker mit LA DOCCIA und den vier Quadraten an der Seite — wasserabweisendes Lack-Obermaterial, robuste Schnürsenkel und flexible, rutschfeste Sohle.',x:'Regen perlt ab, atmungsaktives Innenfutter. In vier Farben zu den Regenmänteln abgestimmt. Mit feuchtem Tuch pflegen.'},
+{id:'p207',cat:'mode',sc:'taschen',who:'kinder',n:'Handtasche „Borsetta“',p:119,img:'assets/p/207_rosa.jpg',img2:'assets/p/207_ansichten.jpg',gal:['assets/p/207_ansichten.jpg', 'assets/p/207_innen.jpg'],colors:[21,30,27],cimg:{'Rosa':'assets/p/207_rosa.jpg','Hellblau':'assets/p/207_hellblau.jpg','Creme':'assets/p/207_creme.jpg'},r:5.0,rv:1,badge:'Neu',mat:'Lackleder-Optik, goldener Metallhenkel',sizes:["Einheitsgröße"],rel:["p205","p206","p109"],d:'Die kleine Lack-Handtasche für Mädchen: fester Korpus, goldener Henkel und die vier bunten Quadrate über der Wortmarke — innen mit Reißverschlussfach und La-Doccia-Schild.',x:'Glänzende Lack-Oberfläche, goldene Füßchen am Boden. Mit feuchtem Tuch pflegen.'},
 {id:'p151',cat:'mode',sc:'oberteile',who:'kinder',n:'Kinder-Strickpulli „Quadretti Mini“',p:69,img:'assets/p/151_a.jpg',img2:'assets/p/151_a_v2.jpg',gal:["assets/p/151_a_v2.jpg", "assets/p/151_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Weiche Wollmischung',sizes:["98/104","110/116","122/128"],rel:["p147","p87","p82"],d:'Kuscheliger Strick in Creme mit verstreuten bunten Quadraten — das Quadretti-Muster für die Kleinen.',x:'Rippbündchen an Kragen und Ärmeln. Wollwaschgang, liegend trocknen.'},
 {id:'p152',cat:'mode',sc:'huete',who:'herren',n:'Cap „Coriandoli“',p:79,img:'assets/p/122_a.jpg',img2:'assets/p/122_b.jpg',gal:["assets/p/122_b.jpg", "assets/p/122_a_v2.jpg"],r:5.0,rv:3,badge:'Neu',mat:'100 % Baumwoll-Twill',rel:["p122","p149","p120"],d:'Die knallweiße Cap mit den tanzenden Quadraten: viele kleine Stickereien in den vier Markenfarben wirbeln über Schirm und Seite — dazu die graue Wortmarke.',x:'Silberne Metallschließe, größenverstellbar. Nicht waschen, feucht abwischen.'},
 {id:'p153',cat:'mode',sc:'oberteile',who:'herren',n:'Strick-Polo „Maglia“',p:159,img:'assets/p/153_a.jpg',img2:'assets/p/153_a_v2.jpg',gal:["assets/p/153_a_v2.jpg", "assets/p/153_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Feine Merinowolle',sizes:["S","M","L","XL"],rel:["p149","p145","p155"],d:'Das Strick-Polo aus feiner Merinowolle mit den goldenen Quadrat-Knöpfen und Gold-Tipping am Kragen — leise Eleganz mit unserer Handschrift.',x:'Gestickte Gold-Wortmarke mit den vier Quadraten. Wollwaschgang, liegend trocknen.'},
-{id:'p154',cat:'mode',sc:'jacken',who:'damen',n:'Blazer „Sartoria“',p:299,img:'assets/p/154_a.jpg',img2:'assets/p/154_a_v2.jpg',gal:["assets/p/154_a_v2.jpg", "assets/p/154_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Woll-Mix, gefüttert',sizes:["XS","S","M","L"],rel:["p144","p145","p117"],d:'Der weiße Blazer mit fetter goldener Ziernaht an Revers und Taschen — wir verstecken Nähte nicht, wir feiern sie. Dazu die goldenen Quadrat-Knöpfe.',x:'Tailliert geschnitten, voll gefüttert. Nur Reinigung.'},
-{id:'p155',cat:'mode',sc:'jacken',who:'herren',n:'Mantel „Cappotto“',p:399,img:'assets/p/155_a.jpg',img2:'assets/p/155_a_v2.jpg',gal:["assets/p/155_a_v2.jpg", "assets/p/155_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Weiche Wollmischung',sizes:["S","M","L","XL"],rel:["p143","p71","p153"],d:'Der cremefarbene Wollmantel in klarer Linie: goldene Ziernähte an Revers, Nähten und Taschen, goldene Quadrat-Knöpfe — das Premium-Stück der Herrenlinie.',x:'Knielang, zwei Innentaschen. Nur Reinigung.'},
+{id:'p154',cat:'mode',sc:'jacken',who:'damen',n:'Blazer „Sartoria“',p:299,img:'assets/p/154_a.jpg',img2:'assets/p/154_a_v2.jpg',gal:["assets/p/154_a_v2.jpg", "assets/p/154_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Woll-Mix, gefüttert',sizes:["XS","S","M","L"],rel:["p144","p145","p117"],d:'Der weiße Blazer mit fetter goldener Ziernaht an Revers und Taschen — wir verstecken Nähte nicht, wir feiern sie. Dazu die goldenen Quadrat-Knöpfe, und auf dem Brust-Label die vier Quadrate ganz in Gold.',x:'Tailliert geschnitten, voll gefüttert. Nur Reinigung.'},
+{id:'p155',cat:'mode',sc:'jacken',who:'herren',n:'Mantel „Cappotto“',p:399,img:'assets/p/155_a.jpg',img2:'assets/p/155_a_v2.jpg',gal:["assets/p/155_a_v2.jpg", "assets/p/155_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Weiche Wollmischung',sizes:["S","M","L","XL"],rel:["p143","p71","p153"],d:'Der cremefarbene Wollmantel in klarer Linie: goldene Ziernähte an Revers, Nähten und Taschen, goldene Quadrat-Knöpfe. Statt Wortmarke tragen Brust und Rücken nur die vier ausgefüllten Quadrate — leise Zeichen statt großem Logo.',x:'Knielang, zwei Innentaschen. Nur Reinigung.'},
 {id:'p156',cat:'mode',sc:'acc',who:'damen',n:'Seidentuch „Quadrato“',p:99,img:'assets/p/156_a.jpg',img2:'assets/p/156_a_v2.jpg',gal:["assets/p/156_a_v2.jpg", "assets/p/156_a_v3.jpg"],r:5.0,rv:2,badge:'Neu',mat:'100 % Seide',rel:["p117","p137","p88"],d:'Tanzende Quadrate in den vier Markenfarben auf weißer Seide, gefasst von einer feinen Goldlinie — als Halstuch, Haarband oder an der Tasche.',x:'90 × 90 cm, handrollierter Saum. Nur Handwäsche kalt.'},
 {id:'p158',cat:'mode',sc:'schuhe',who:'herren',n:'Sneaker „Passo“',p:249,img:'assets/p/158_mix_marine.jpg',img2:'assets/p/158_mix_detail_patch.jpg',gal:["assets/p/158_mix_detail_patch.jpg","assets/p/158_mix_blau.jpg","assets/p/158_mix_braun.jpg","assets/p/158_mix_bunt.jpg","assets/p/158_mix_hero.jpg","assets/p/158_mix_detail_ferse.jpg","assets/p/158_mix_detail_sohle.jpg"],r:5.0,rv:2,badge:'Neu',mat:'Echtes Leder (Patchwork) & Veloursleder',sizes:["41","42","43","44","45","46"],rel:["p135","p64","p146"],d:'Der Premium-Sneaker nach Olegs Entwurf: marineblaues Veloursleder mit handwerklichem Patchwork-Lederdesign an der Seite, goldene Akzente und goldene Ferse. Vier Farb-Mixe: Marine Multicolor, Blau, Braun und Bunt.',x:'Komfortsohle — flexibel, rutschfest, bequem. Durch das Patchwork ist jedes Paar ein Unikat.'},
  {id:'p110',cat:'textil',sc:'maentel',who:'kinder',n:'Kinder-Bademantel „Nuvola“',p:44,img:'assets/p/110_a.jpg',img2:'assets/p/110_b.jpg',gal:['assets/p/110_b.jpg'],r:4.9,rv:12,badge:'Neu',mat:'100 % Baumwolle (Frottee)',sizes:["98/104","110/116","122/128"],rel:["p111","p82","p87"],d:'Türkiser Frottee-Bademantel mit Kapuze und Quadrate-Futter in Gelb — kuschelig nach Bad und Schwimmkurs.',x:'Saugstarkes Frottee, aufgesetzte Taschen, Aufhänger im Kragen. Bei 60 °C waschbar.'},
@@ -2454,7 +2470,7 @@ function renderShop(){
     document.getElementById('v-shop').classList.add('landing');
     document.getElementById('shopBody').innerHTML=`
       <div class="nwhero top reveal" style="height:min(92svh,900px)">
-        <img src="assets/e/hero-herren-2.jpg" alt="La Doccia Herren" loading="lazy" style="object-position:center 20%">
+        <img src="assets/e/hero-herren-3.jpg" alt="La Doccia Herren" loading="lazy" style="object-position:center 20%">
         <div class="ntx"><span class="stag">La Doccia Herren</span>
           <h2 class="mega">Einfach gut<br>angezogen.</h2>
           <button class="btn pill" onclick="document.querySelector('#shopBody .grouplbl').scrollIntoView({behavior:'smooth',block:'start'})">Jetzt entdecken</button></div>
@@ -2584,7 +2600,7 @@ function renderShop(){
        cta:'Jetzt entdecken',fn:"document.querySelector('.gsplit').scrollIntoView({behavior:'smooth',block:'center'})"},
       {img:'assets/e/hero-regen.mp4',seq:['assets/e/hero-regen.mp4','assets/e/hero-regen-2.mp4'],tag:'Regenjacke „Perla“',sub:'Wasserdicht — das Wasser perlt einfach ab',h:'Bleib trocken.<br>Bleib bunt.',
        cta:'Jacke entdecken',fn:"openP('p62')"},
-      {img:'assets/e/hero-herren-2.mp4',tag:'La Doccia Herren',sub:'Mantel, Strick-Polo und Premium-Sneaker — kuratiert für ihn',h:'Einfach gut<br>angezogen.',
+      {img:'assets/e/hero-herren-3.mp4',tag:'La Doccia Herren',sub:'Wasserabweisende Herrenmode — Regen ist unser Element',h:'Er liebt<br>den Regen.',
        cta:'Herren entdecken',fn:"filt('herrenwelt')",right:true},
       {img:'assets/e/hero-kinder-2.mp4',tag:'La Doccia Kinder',sub:'Regenjacken, Stiefel und mildes Shampoo',h:'Kleine Füße,<br>große Pfützen.',
        cta:'Kinderwelt entdecken',fn:"filt('kinderwelt')",right:true}
@@ -2619,7 +2635,7 @@ function renderShop(){
       <div class="gsplit catgrid reveal">
         ${[
           {n:'Damen',img:'assets/e/hero-damen.mp4',poster:'assets/e/hero-damen.jpg',col:'var(--c4)',fn:"go('shop','damenwelt')"},
-          {n:'Herren',img:'assets/e/hero-herren-2.mp4',poster:'assets/e/hero-herren-2.jpg',col:'var(--c2)',fn:"go('shop','herrenwelt')"},
+          {n:'Herren',img:'assets/e/hero-herren-3.mp4',poster:'assets/e/hero-herren-3.jpg',col:'var(--c2)',fn:"go('shop','herrenwelt')"},
           {n:'Kinder',img:'assets/e/hero-kinder-2.mp4',poster:'assets/e/hero-kinder.jpg',col:'var(--c1)',fn:"go('shop','kinderwelt')"}
         ].map(c=>`<div class="gtile" style="--kachel-col:${c.col}" onclick="${c.fn}">
           <video src="${c.img}" poster="${c.poster}" autoplay muted loop playsinline aria-label="${c.n}"></video>
@@ -2798,6 +2814,27 @@ toTop.id='toTop'; toTop.textContent='↑'; toTop.setAttribute('aria-label','Nach
 toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 document.body.appendChild(toTop);
 addEventListener('scroll',()=>toTop.classList.toggle('on',scrollY>innerHeight*2),{passive:true});
+
+/* Oleg 14.12.: Romantische Musik hinterlegt — Browser erlauben Ton erst nach einem
+   Klick, deshalb startet sie über den Klang-Schalter unten links (merkt sich die Wahl). */
+const bgm=document.createElement('audio');
+bgm.id='bgm'; bgm.src='assets/e/musik.mp3'; bgm.loop=true; bgm.preload='none'; bgm.volume=0.32;
+document.body.appendChild(bgm);
+const bgmBtn=document.createElement('button');
+bgmBtn.id='bgmBtn'; bgmBtn.setAttribute('aria-label','Musik an/aus'); bgmBtn.title='Romantische Musik';
+bgmBtn.innerHTML='<svg class="bgm-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>'+
+ '<svg class="bgm-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+bgmBtn.onclick=()=>{
+  if(bgm.paused){bgm.play().then(()=>{bgmBtn.classList.add('playing');try{localStorage.setItem('ld_bgm','1')}catch(e){}}).catch(()=>{});}
+  else{bgm.pause();bgmBtn.classList.remove('playing');try{localStorage.setItem('ld_bgm','0')}catch(e){}}
+};
+document.body.appendChild(bgmBtn);
+/* Wer die Musik schon einmal angemacht hat, bekommt sie beim nächsten Klick/Tipp zurück */
+try{if(localStorage.getItem('ld_bgm')==='1'){
+  const resume=()=>{bgm.play().then(()=>bgmBtn.classList.add('playing')).catch(()=>{});
+    removeEventListener('pointerdown',resume)};
+  addEventListener('pointerdown',resume,{once:true});
+}}catch(e){}
 
 /* ---------- Bunte USP-Zeile (Bernstein-Prinzip: Icons in Markenfarben) ---------- */
 function uspRow(){
@@ -3176,9 +3213,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){popClose();cart(0);
   const sg=document.getElementById('sgg');if(sg)sg.style.display='none'}});
 
 /* ---------- Logo-Quadrate: Farben wechseln nach einer Weile ----------
-   Header- und Footer-Logo blenden als Ganzes langsam ein und aus (logodawn);
-   am dunklen Punkt jedes Durchlaufs wechseln die Quadrate in die nächste Palette.
-   Reine SVG-Attribut-Änderung, beeinflusst das Scrollen nicht. */
+   Oleg 14.12.: Die Wortmarke bleibt dauerhaft stehen; nur die Quadrate
+   wechseln alle paar Sekunden weich (CSS-Transition) durch die Paletten. */
 const SQPAL=[
   ['#FED104','#FE6104','#00C174','#0060FC'],  // Original (Olegs Hauptlogo)
   ['#FEDB05','#FEDB05','#FEDB05','#FEDB05'],  // Variante Gelb
@@ -3194,14 +3230,7 @@ function cycleSquares(){
     r.setAttribute('fill',SQPAL[sqPalIdx][k]);
   });
 }
-/* Neues Logo (11/2026): Wortmarke bleibt fest (weiß/Tinte),
-   nur die Quadrate wechseln pro Zyklus durch Olegs Logo-Varianten. */
-(function(){
-  const hl=document.getElementById('headLogo');
-  if(!hl){ setInterval(cycleSquares,15000); return; }
-  hl.addEventListener('animationiteration',cycleSquares);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(cycleSquares,15000);
-})();
+setInterval(cycleSquares,8000);
 
 /* Header-Zustand beim Scrollen */
 const hdr=document.querySelector('header');
