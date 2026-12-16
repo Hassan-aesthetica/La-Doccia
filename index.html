@@ -926,6 +926,9 @@ nav.main .salelink:hover{border-color:#E0231C}
 .shero.full .stx{padding:0 40% 130px clamp(24px,7vw,110px);align-items:flex-start;text-align:left}
 .shero.full .scta{justify-content:flex-start}
 .shero .slide img{object-position:center}
+/* Oleg/Hassan 16.12.: Gesicht auf der Regen-Folie unters Logo schieben —
+   Video oben verankert und höher als der Rahmen, dadurch rutscht das Gesicht nach unten */
+.shero .slide video.facedown{height:128%;bottom:auto}
 @media(max-width:760px){.shero.full .stx{padding:0 8% 130px 8%}}
 .stx .mega{text-shadow:0 3px 28px rgba(15,13,11,.55),0 1px 6px rgba(15,13,11,.4)}
 .stx .ssub{text-shadow:0 2px 14px rgba(15,13,11,.6)}
@@ -2604,14 +2607,14 @@ function renderShop(){
       {img:'assets/e/hero-regen.mp4',seq:['assets/e/hero-regen.mp4','assets/e/hero-regen-2.mp4'],tag:'Regenjacke „Perla“',sub:'Wasserdicht — das Wasser perlt einfach ab',h:'Bleib trocken.<br>Bleib bunt.',
        cta:'Jacke entdecken',fn:"openP('p62')"},
       {img:'assets/e/hero-herren-3.mp4',tag:'La Doccia Herren',sub:'Wasserabweisende Herrenmode — Regen ist unser Element',h:'Er liebt<br>den Regen.',
-       cta:'Herren entdecken',fn:"filt('herrenwelt')",right:true},
+       cta:'Herren entdecken',fn:"filt('herrenwelt')",right:true,down:true},
       {img:'assets/e/hero-kinder-2.mp4',tag:'La Doccia Kinder',sub:'Regenjacken, Stiefel und mildes Shampoo',h:'Kleine Füße,<br>große Pfützen.',
        cta:'Kinderwelt entdecken',fn:"filt('kinderwelt')",right:true}
     ];
     tiles = `<div class="shero full" id="heroSlider">
         ${SLIDES.map((s,i)=>`<div class="slide ${i===0?'on':''}">
           ${/\.mp4$/.test(s.img)
-            ?`<video src="${src(s.img)}" poster="${s.img.replace('.mp4','_poster.jpg')}" muted playsinline ${i===0?'autoplay preload="auto"':'preload="none"'}
+            ?`<video src="${src(s.img)}" poster="${s.img.replace('.mp4','_poster.jpg')}"${s.down?' class="facedown"':''} muted playsinline ${i===0?'autoplay preload="auto"':'preload="none"'}
                ${s.seq?`data-seq="${s.seq.join(',')}" onended="heroNext(this)" onerror="this.loop=true;this.src='${s.img}';this.play()"`:'loop'}></video>`
             :`<img src="${src(s.img)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`}
           <div class="sov"></div>
